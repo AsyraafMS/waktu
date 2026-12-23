@@ -1,16 +1,17 @@
 /* Single source of truth for colour. Nothing outside this file may contain a raw hex value. */
 :root {
-  --bg: #0b0c0f;
-  --surface: #14161b;
-  --text: #e8eaed;
-  --muted: #9aa0aa;
-  --accent: #4f8cff;
-  --accent-2: #ffb454;
+  --bg: #f7f4ed;
+  --surface: #ffffff;
+  --line: #e6e0d4;
+  --text: #1c1b18;
+  --muted: #6f6a60;
+  --accent: #1f7a5c;
+  --accent-2: #c8553d;
 
   --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  --radius: 12px;
+  --radius: 16px;
   --space-1: 0.5rem;
   --space-2: 1rem;
   --space-3: 2rem;
