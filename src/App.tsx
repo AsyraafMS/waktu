@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import {
-  clockAt, formatClock, formatCountdown, formatDate, heroAt, timesOn, togglePin,
+  boardAt, formatClock, formatCountdown, formatDate, togglePin,
   type Pin, type RowName,
 } from './lib/schedule'
 
@@ -32,18 +32,17 @@ function useNow(): number {
 export function App() {
   const now = useNow()
   const [pin, setPin] = useState<Pin | null>(null)
-  const hero = heroAt(now, pin)
-  const times = timesOn(now)
+  const { day, times, name: current, at, pinned } = boardAt(now, pin)
 
   return (
     <main className="shell">
-      <p className="dateline">{formatDate(now)} · Kuala Lumpur</p>
+      <p className="dateline">{formatDate(day)} · Kuala Lumpur</p>
 
       <section className="card hero">
-        <p className="hero-label">{hero.pinned ? 'Pinned' : 'Next'}</p>
-        <h1>{ROWS.find((row) => row.name === hero.name)?.label}</h1>
-        <p className="countdown" role="timer">{formatCountdown(hero.at - now)}</p>
-        <p className="hero-at">at {clockAt(hero.at)}</p>
+        <p className="hero-label">{pinned ? 'Pinned' : 'Next'}</p>
+        <h1>{ROWS.find((row) => row.name === current)?.label}</h1>
+        <p className="countdown" role="timer">{formatCountdown(at - now)}</p>
+        <p className="hero-at">at {formatClock(times[current])}</p>
       </section>
 
       <div className="card rows">
@@ -51,8 +50,8 @@ export function App() {
           <button
             key={name}
             type="button"
-            className={name === hero.name ? 'row current' : 'row'}
-            aria-pressed={hero.pinned && name === hero.name}
+            className={name === current ? 'row current' : 'row'}
+            aria-pressed={pinned && name === current}
             onClick={() => setPin(togglePin(pin, name, Date.now()))}
           >
             <span>{label}</span>
