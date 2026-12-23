@@ -1,8 +1,10 @@
 # waktu
 
-Kuala Lumpur solat times with a live countdown to the next prayer, cached for offline use.
+Kuala Lumpur solat times with a live countdown to the next prayer. Times are calculated in the
+browser, so the running page makes no network requests.
 
-Status: **scaffold** (0.0.1). The v0.1 feature lands via pull request.
+Tap a prayer to pin the countdown to it. Tap it again to return to the next prayer.
+The times are not an official JAKIM timetable.
 
 ## Run it
 
@@ -23,5 +25,7 @@ npm run verify     # typecheck, lint, build, test
 
 ## Changelog
 
+- 0.1.0: Kuala Lumpur prayer times calculated in the browser, a live countdown to the
+  next prayer, and tap to pin a prayer.
 - 0.0.1: repository scaffold (Vite, React 19, TypeScript, Vitest, ESLint, `verify`
   gate, offline and palette guardrail tests).
