@@ -1,0 +1,21 @@
+# secrets / local env
+.env
+.env.*
+!.env.example
+
+# dependencies / build output
+node_modules/
+dist/
+build/
+out/
+coverage/
+
+# editor / OS
+.DS_Store
+.idea/
+.vscode/
+*.log
+
+# vite / typescript caches
+.vite/
+*.tsbuildinfo
